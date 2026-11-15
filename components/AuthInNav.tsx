@@ -9,6 +9,7 @@ import {CaretDown} from '@gravity-ui/icons';
 export default function AuthInNav() {
         const { data: session, isPending } = useSession();
 
+    if (isPending) return <p>Wait a little...</p>
   return (
     <div className='flex items-center gap-1.5'>
         {session?.user ?

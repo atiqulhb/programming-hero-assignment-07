@@ -31,13 +31,7 @@ export default function ProductGridForCategories({ products }: Props) {
   return (
     <div className='flex flex-col gap-4'>
         <div className='w-full p-4 flex items-center justify-end gap-2 bg-base-100 border rounded-3xl border-base-300'>
-            {/* <span>সাজান</span>
-            <select defaultValue="ডিফল্ট" className="select " onChange={(e) => setSortBy(e.target.value as SortBy)}>
-                <option>ডিফল্ট</option>
-                <option>দাম: কম থেকে বেশি</option>
-                <option>দাম: বেশি থেকে কম</option>
-            </select> */}
-
+          
       <Select
         className="flex flex-row items-center gap-4 text-sm"
         defaultValue={sortBy}

@@ -33,9 +33,11 @@ export default async function Nav() {
                         </Suspense>
                     </div>
                 </Link>
-                <Suspense fallback={<span></span>}>
+                <div className='hidden sm:block'>
+                <Suspense fallback={<p>Wait a little...</p>}>
                     <AuthInNav/>
                 </Suspense>
+                </div>
             </div>
         </div>
         <div className='w-full border-b border-gray-300'>
@@ -44,9 +46,12 @@ export default async function Nav() {
                     <CategoryNav categories={categories}/>
                 </Suspense>
             </div>
-            <div className='block sm:hidden'>
+            <div className='sm:hidden flex items-center justify-between px-4'>
                 <Suspense fallback={<></>}>
                     <DropDownCategoryNav categories={categories}/>
+                </Suspense>
+                <Suspense fallback={<span></span>}>
+                    <AuthInNav/>
                 </Suspense>
             </div>
         </div>

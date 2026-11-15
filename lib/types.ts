@@ -18,10 +18,7 @@ export type Product = {
   "yesterday": number,
   "lastWeek": number,
   "lastMonth": number,
-  "change": {
-    "dir": string,
-    "pct": number
-  },
+  "change": ProductChange
   "markets": Market[]
 }
 
@@ -30,4 +27,16 @@ export type Market = {
       "division": string,
       "min": number,
       "max": number
+}
+
+export type PriceChangeDir = 'up' | 'down' | 'flat'
+
+type ProductChange = {
+  dir: PriceChangeDir
+  pct: number
+}
+
+export type PriceChangeConfig = {
+  textColor: string
+  symbol: string
 }

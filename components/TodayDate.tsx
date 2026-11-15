@@ -2,7 +2,11 @@
 
 import { useState, useEffect} from 'react'
 
-export default function TodayDate() {
+interface TodayDateProp {
+  className: string
+}
+
+export default function TodayDate({ className }: TodayDateProp) {
   const [today, setToday] = useState("")
 
   useEffect(() => {
@@ -21,6 +25,6 @@ export default function TodayDate() {
 
    
   return (
-    <span>{today}</span>
+    <span className={className}>{today}</span>
   )
 }

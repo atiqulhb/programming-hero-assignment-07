@@ -63,7 +63,7 @@ export default async function CategoryDetails({ params }: Props) {
     }
     
   return (
-     <section className='px-4 py-6 flex flex-col gap-6'>
+     <section className='sm:px-4 sm:py-6 flex flex-col gap-6'>
             <div className='p-5 rounded-2xl bg-base-100 border border-base-300'>
                 <div className='flex gap-12'>
                     <span className='text-4xl'>{categoryInfo.icon}</span>

@@ -14,18 +14,14 @@ export default function CategoryNav({ categories }: CategoryNavProp) {
 
     console.log(pathname)
   return (
-    <ul className='flex gap-1 py-2'>
+    <ul className='flex flex-col sm:flex-row gap-1 py-2 divide-y divide-gray-500 sm:divide-y-0'>
         {categories.map(({ id, nameBn, icon, slug }) => (
             <li key={id}>
                 <Link href={`/categories/${slug}`}
                     className={`
-                        flex gap-px px-3
-                        
-                        rounded-2xl
-                        h-8
-                        items-center justify-center
+                        flex gap-px px-3 rounded-2xl h-8 items-center justify-center
                          text-xs font-semibold
-                        ${`/categories/${slug}` === pathname && 'bg-primary text-primary-content'}
+                        ${`/categories/${slug}` === pathname ? 'bg-primary text-primary-content' : 'hover:bg-primary/10'}
                     `}
                 >
                     <span>{icon}</span>

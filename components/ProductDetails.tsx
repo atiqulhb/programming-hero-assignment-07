@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import type { Product } from '@/lib/types'
 import { cacheLife } from "next/cache";
-import { unitToBn } from '@/lib/translate';
+import { unitToBn, priceChange } from '@/lib/translate';
 import { notFound } from 'next/navigation'
 
 type ComponentProps = {
@@ -58,64 +58,64 @@ export default async function ProductDetails({ params }: ComponentProps) {
   
     return (
     <div className='px-4 py-6 flex flex-col gap-6'>
-        <div className='flex items-center justify-between rounded-2xl border border-base-300 bg-base-100 p-5'>
-            <div className='flex gap-2'>
+        <div className='flex flex-col sm:flex-row gap-6 items-center justify-between rounded-2xl border border-base-300 bg-base-100 p-5'>
+            <div className='flex flex-col sm:flex-row gap-4 sm:gap-2'>
                 <div className='flex items-center justify-center'>
-                    <span className='w-10 h-10 flex items-center justify-center rounded-2xl bg-base-200'>{product.image}</span>
+                    <span className='w-20 sm:w-10 h-20 sm:h-10 text-4xl flex items-center justify-center rounded-2xl bg-base-200'>{product.image}</span>
                 </div>
                 <div className='flex flex-col'>
-                    <h2 className='text-3xl font-bold text-base-content'>{product.nameBn}</h2>
-                    <span>প্রতি {unitToBn[product.unit]} · {product.categoryNameBn}</span>
-                    <span>গতকালের তুলনায় আজ দাম {priceCompare(product.today, product.yesterday)}</span>
+                    <h2 className='text-3xl font-bold'>{product.nameBn}</h2>
+                    <span className='text-sm text-base-content/70'>প্রতি {unitToBn[product.unit]} · {product.categoryNameBn}</span>
+                    <span className='text-sm'>গতকালের তুলনায় আজ দাম {priceCompare(product.today, product.yesterday)}</span>
                 </div>
             </div>
-            <div className='flex flex-col items-center rounded-2xl bg-base-200 px-5 py-4'>
-                <span>আজকের দাম</span>
-                <h3 className='font-bold text-3xl text-base-content'>{product.today.toLocaleString('bn-BD')}</h3>
-                <span>টাকা / {unitToBn[product.unit]}</span>
-                <span>{product.change.pct.toLocaleString('bn-BD')}%</span>
+            <div className='w-full sm:w-auto flex flex-col items-center rounded-2xl bg-base-200 px-5 py-4'>
+                <span className='text-sm text-base-content/70'>আজকের দাম</span>
+                <h3 className='font-bold text-3xl'>{product.today.toLocaleString('bn-BD')}</h3>
+                <span className='text-sm text-base-content/70'>টাকা / {unitToBn[product.unit]}</span>
+                <span className={`text-sm ${priceChange[product.change.dir].textColor}`}>{priceChange[product.change.dir].symbol} {Math.abs(product.change.pct).toLocaleString('bn-BD')}%</span>
             </div>
         </div>
         <div className="p-5 rounded-2xl bg-base-100 flex flex-col gap-6">
             <div>
-                <h3 className='font-extrabold mb-3'>দামের সারসংক্ষেপ</h3>
-                <div className='flex gap-3'>
+                <h3 className='font-semibold text-lg mb-3'>দামের সারসংক্ষেপ</h3>
+                <div className='flex flex-col sm:flex-col gap-3'>
                     <div className='flex-1 px-5 py-4 rounded-2xl border border-base-300 bg-base-100'>
-                        <span>সর্বনিম্ন দাম</span>
+                        <span className='text-xs'>সর্বনিম্ন দাম</span>
                         <h3 className='text-primary'>
-                            <span className='font-bold'>
+                            <span className='font-bold text-2xl'>
                                 {minPrice.toLocaleString('bn-BD')}
                             </span>
-                             <span> টাকা</span>
+                             <span className='text-sm font-medium'> টাকা</span>
                         </h3>
-                        <span>সবচেয়ে কম দামের বাজার</span>
+                        <span className='text-xs'>সবচেয়ে কম দামের বাজার</span>
                     </div>
                      <div className='flex-1 px-5 py-4 rounded-2xl border border-base-300 bg-base-100'>
-                        <span>সর্বাধিক দাম</span>
+                        <span className='text-xs'>সর্বাধিক দাম</span>
                         <h3 className='text-error'>
-                            <span className='font-bold'>
+                            <span className='font-bold text-2xl'>
                                 {maxPrice.toLocaleString('bn-BD')}
                             </span>
-                            <span> টাকা</span>
+                            <span className='text-sm font-medium'> টাকা</span>
                         </h3>
-                        <span>সবচেয়ে বেশি দামের বাজার</span>
+                        <span className='text-xs'>সবচেয়ে বেশি দামের বাজার</span>
                     </div>
                      <div className='flex-1 px-5 py-4 rounded-2xl border border-base-300 bg-base-100'>
                         <span>গড় দাম</span>
                         <h3 className='text-primary'>
-                            <span className='font-bold'>
-                                {averagePrice.toLocaleString('bn-BD')}
+                            <span className='font-bold text-2xl'>
+                                {averagePrice.toLocaleString('bn-BD', { maximumFractionDigits: 2 })}
                             </span>
-                            <span> টাকা</span>
+                            <span className='text-sm font-medium'> টাকা</span>
                         </h3>
-                        <span>প্রতি কেজি-এর হিসাবে</span>
+                        <span className='text-xs'>প্রতি কেজি-এর হিসাবে</span>
                     </div>
                 </div>
             </div>
-            <div>
-                <table className='w-full rounded-2xl border border-base-300 border-separate border-spacing-0'>
-                    <caption className='text-left mb-3 font-semibold'>বাজারভিত্তিক আজকের দাম</caption>
-                    <thead className='border-b border-base-200 text-left'>
+            <h3 className='font-semibold text-lg'>বাজারভিত্তিক আজকের দাম</h3>
+            <div className='overflow-scroll'>
+                <table className='w-full rounded-2xl border border-base-300 border-separate border-spacing-0 text-sm'>
+                    <thead className='border-b border-base-200 text-left text-base-content/70'>
                         <tr>
                         <th className='px-4 py-3'>বাজার</th>
                         <th className='px-4 py-3'>বিভাগ</th>
@@ -125,13 +125,13 @@ export default async function ProductDetails({ params }: ComponentProps) {
                     </tr>
                     </thead>
                     <tbody className='divide-y divide-base-content'>
-                    {product.markets.map((market) => (
-                        <tr className='even:bg-base-200'>
-                            <td className='px-4 py-3'>{market.market}</td>
+                    {product.markets.map((market, index) => (
+                        <tr key={index} className={`even:bg-base-200`}>
+                            <td className='px-4 py-3 font-medium'>{market.market}</td>
                             <td className='px-4 py-3'>{market.division}</td>
                             <td className='px-4 py-3'>{market.min.toLocaleString('bn-BD')} টাকা</td>
                             <td className='px-4 py-3'>{market.max.toLocaleString('bn-BD')} টাকা</td>
-                            <td className='px-4 py-3'>{((market.min + market.max)/2).toLocaleString('bn-BD')} টাকা</td>
+                            <td className='px-4 py-3 font-semibold'>{((market.min + market.max)/2).toLocaleString('bn-BD')} টাকা</td>
                         </tr>
                     ))}
                     </tbody>

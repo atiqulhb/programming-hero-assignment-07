@@ -10,7 +10,7 @@ export default function AuthInNav() {
         const { data: session, isPending } = useSession();
 
   return (
-    <div className='flex gap-1.5'>
+    <div className='flex items-center gap-1.5'>
         {session?.user ?
                  <Dropdown>
                     <Dropdown.Trigger className="rounded-full">
@@ -63,8 +63,8 @@ export default function AuthInNav() {
                     </Dropdown>
         :
             <>
-                <Link href="/signin" className='p-4'>সাইন ইন</Link>
-                <Link href="/signup" className='p-4 bg-primary text-primary-content rounded-lg'>সাইন আপ</Link>
+                <Link href="/signin" className='p-4 text-sm font-semibold text-base-content'>সাইন ইন</Link>
+                <Link href="/signup" className='px-3 py-1.5 rounded-full sm:p-4 bg-primary sm:rounded-lg text-sm font-semibold text-primary-content'>সাইন আপ</Link>
             </>
 }
     </div>

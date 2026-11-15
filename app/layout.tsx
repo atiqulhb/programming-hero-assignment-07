@@ -3,8 +3,9 @@ import Nav from '@/components/Nav'
 import PriceTicker from "@/components/PriceTicker";
 import Footer from '@/components/Footer'
 import { Geist, Geist_Mono } from "next/font/google";
-import ToastProvider from "@/components/providers/ToastProvider";
+import ToasterProvider from "@/components/ToasterProvider";
 import "./globals.css";
+import Testing from "@/components/Testing";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,14 +28,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased scroll-smooth`}
     >
-      <body className="min-h-dvh flex flex-col">
-        <ToastProvider/>
-        <header className="shrink-0">
+      <body className="bg-base-200 min-h-dvh flex flex-col text-base-content">
+        <ToasterProvider/>
+        <header className="shrink-0 bg-base-100">
+          {/* <Testing/> */}
           <Nav/>
           <PriceTicker/>
         </header>
-        <main className="lg:w-[80vw] mx-auto flex-1">{children}</main>
-        <footer className="shrink-0">
+        <main className="w-[95vw] sm:w-[80vw] mx-auto flex-1">
+          {children}
+        </main>
+        <footer className="shrink-0 w-full bg-base-100 border-t border-base-300 mt-15">
           <Footer/>
         </footer>
       </body>
